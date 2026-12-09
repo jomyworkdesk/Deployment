@@ -1,0 +1,51 @@
+{
+  "name": "einvoice",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node32.cmd app.js",
+    "build": "pkg app.js --out-path ../dist",
+    "build:win": "pkg app.js --targets node18-win-x86 --out-path ../dist",
+    "build:all": "pkg app.js --targets node18-win-x86 --out-path ../dist",
+    "db:ping": "node32.cmd scripts/dbPing.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "pkg": {
+    "scripts": [
+      "app.js",
+      "config/**/*.js",
+      "controllers/**/*.js",
+      "CronJobs/**/*.js",
+      "services/**/*.js",
+      "repositories/**/*.js",
+      "routes/**/*.js",
+      "middleware/**/*.js",
+      "utils/**/*.js"
+    ],
+    "assets": [
+      "config/**/*",
+      ".env*"
+    ],
+    "outputPath": "../dist"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^9.1.1",
+    "odbc": "2.4.9",
+    "uuid": "^8.3.2",
+    "xmlbuilder2": "^3.1.1"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}
