@@ -1,0 +1,11 @@
+$path = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols"
+
+"TLS 1.0","TLS 1.1","TLS 1.2","TLS 1.3" | ForEach-Object {
+    $key = Get-ItemProperty "$path\$_\Server" -ErrorAction SilentlyContinue
+
+    [PSCustomObject]@{
+        Protocol          = $_
+        Enabled           = $key.Enabled
+        DisabledByDefault = $key.DisabledByDefault
+    }
+}
